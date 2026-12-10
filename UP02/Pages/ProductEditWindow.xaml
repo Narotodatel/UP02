@@ -1,0 +1,129 @@
+﻿<Window x:Class="UP02.Pages.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UP02.Pages"
+        mc:Ignorable="d"
+        Background="#FFFFFF"
+        FontFamily="Arial"
+        Height="620" Width="680"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Closed="Window_Closed">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая колонка: Фото товара и кнопка выбора -->
+                <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                    <TextBlock Text="Фотография товара:" FontSize="13" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <Border BorderBrush="#6A5ACD" BorderThickness="1" Height="150" Width="210" Background="#FFFFFF">
+                        <Image x:Name="ProductImage" Stretch="Uniform"/>
+                    </Border>
+                    <Button x:Name="SelectImageButton" 
+                            Content="Выбрать фото" 
+                            Height="32" 
+                            Margin="0,10,0,0"
+                            Click="SelectImageButton_Click"/>
+                </StackPanel>
+
+                <!-- Правая колонка: Поля товара -->
+                <StackPanel Grid.Column="1">
+                    <!-- Блок ID (виден только при редактировании) -->
+                    <StackPanel x:Name="IdPanel" Visibility="Collapsed" Margin="0,0,0,8">
+                        <TextBlock Text="ID товара:" FontSize="13"/>
+                        <TextBox x:Name="IdTextBox" Height="28" IsReadOnly="True" Background="#EEEEEE"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Артикул:" FontSize="13"/>
+                    <TextBox x:Name="ArticleTextBox" Height="28" Margin="0,2,0,8"/>
+
+                    <TextBlock Text="Наименование товара:" FontSize="13"/>
+                    <TextBox x:Name="NameTextBox" Height="28" Margin="0,2,0,8"/>
+
+                    <TextBlock Text="Категория товара:" FontSize="13"/>
+                    <ComboBox x:Name="CategoryComboBox" 
+                              DisplayMemberPath="CategoryName" 
+                              SelectedValuePath="CategoryId" 
+                              Height="28" Margin="0,2,0,8"/>
+
+                    <TextBlock Text="Производитель:" FontSize="13"/>
+                    <ComboBox x:Name="ManufacturerComboBox" 
+                              DisplayMemberPath="ManufacturerName" 
+                              SelectedValuePath="ManufacturerId" 
+                              Height="28" Margin="0,2,0,8"/>
+
+                    <TextBlock Text="Поставщик:" FontSize="13"/>
+                    <ComboBox x:Name="SupplierComboBox" 
+                              DisplayMemberPath="SupplierName" 
+                              SelectedValuePath="SupplierId" 
+                              Height="28" Margin="0,2,0,8"/>
+
+                    <TextBlock Text="Единица измерения:" FontSize="13"/>
+                    <ComboBox x:Name="UnitComboBox" 
+                              DisplayMemberPath="UnitName" 
+                              SelectedValuePath="UnitId" 
+                              Height="28" Margin="0,2,0,8"/>
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Цена (руб.):" FontSize="13"/>
+                            <TextBox x:Name="PriceTextBox" Height="28" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Кол-во на складе:" FontSize="13"/>
+                            <TextBox x:Name="StockTextBox" Height="28" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Скидка (%):" FontSize="13"/>
+                            <TextBox x:Name="DiscountTextBox" Height="28" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Описание товара:" FontSize="13"/>
+                    <TextBox x:Name="DescriptionTextBox" 
+                             Height="70" 
+                             TextWrapping="Wrap" 
+                             AcceptsReturn="True" 
+                             VerticalContentAlignment="Top"
+                             Padding="4"
+                             Margin="0,2,0,0"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Кнопки сохранения и отмены -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="SaveButton" 
+                    Content="Сохранить" 
+                    Style="{StaticResource AccentButtonStyle}"
+                    Width="120" Height="35" 
+                    Margin="0,0,10,0"
+                    Click="SaveButton_Click"/>
+            <Button x:Name="CancelButton" 
+                    Content="Назад" 
+                    Width="100" Height="35"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

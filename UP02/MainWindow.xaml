@@ -5,8 +5,64 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP02"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="{Binding ElementName=MainFrame, Path=Content.Title, StringFormat='ООО «ВелосипедДрайв» — {0}'}"
+        Icon="/Resources/icon.ico"
+        Background="#FFFFFF"
+        FontFamily="Arial"
+        Height="680" Width="1100"
+        MinHeight="550" MinWidth="920"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#6A5ACD" Padding="15,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" 
+                       Source="/Resources/icon.png" 
+                       Stretch="Uniform" 
+                       Height="55" 
+                       Margin="0,0,15,0"/>
+
+                <!-- Заголовок текущей страницы -->
+                <TextBlock Grid.Column="1" 
+                           Text="{Binding ElementName=MainFrame, Path=Content.Title}" 
+                           Foreground="#FFFFFF"
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           VerticalAlignment="Center"/>
+
+                <!-- Правый верхний угол: ФИО и кнопка выхода -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="FullNameTextBlock" 
+                               Foreground="#FFFFFF"
+                               FontSize="14" 
+                               FontWeight="Bold"
+                               VerticalAlignment="Center" 
+                               Margin="0,0,15,0"/>
+                    <Button x:Name="LogoutButton" 
+                            Content="Выход" 
+                            Style="{StaticResource AccentButtonStyle}"
+                            Width="90" Height="32" 
+                            Visibility="Collapsed"
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Контейнер для страниц -->
+        <Frame x:Name="MainFrame" 
+               Grid.Row="1" 
+               Background="#FFFFFF"
+               NavigationUIVisibility="Hidden" 
+               Navigated="MainFrame_Navigated"/>
     </Grid>
 </Window>
